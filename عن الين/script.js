@@ -232,4 +232,180 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => smoothScrollTo(window.location.hash), 60);
     }
   }
+
+  /* -----------------------------
+   * نموذج التواصل وإرساله عبر واتساب
+   * ----------------------------- */
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    const nameInput = document.getElementById('contact-name');
+    const phoneInput = document.getElementById('contact-phone');
+    const emailInput = document.getElementById('contact-email');
+    const messageInput = document.getElementById('contact-message');
+    const submitButton = document.getElementById('contact-submit');
+    const whatsappAlert = document.getElementById('contact-whatsapp-alert');
+    const retryLink = document.getElementById('contact-retry-link');
+
+    // رقم واتساب المستقبِل ثابت، ولا يتغير بناءً على رقم الجوال الذي تدخله المرسلة
+    const WHATSAPP_NUMBER = '966576066137';
+
+    // منع النقرات المتكررة التي قد تفتح عدة نوافذ دون داعٍ
+    let isSending = false;
+
+    const errorElements = {
+      name: document.getElementById('contact-name-error'),
+      phone: document.getElementById('contact-phone-error'),
+      email: document.getElementById('contact-email-error'),
+      message: document.getElementById('contact-message-error')
+    };
+
+    function setFieldError(input, errorElement, message) {
+      if (errorElement) {
+        errorElement.textContent = message;
+        errorElement.hidden = false;
+      }
+      if (input) {
+        input.setAttribute('aria-invalid', 'true');
+      }
+    }
+
+    function clearFieldError(input, errorElement) {
+      if (errorElement) {
+        errorElement.hidden = true;
+      }
+      if (input) {
+        input.removeAttribute('aria-invalid');
+      }
+    }
+
+    // مسح رسالة الخطأ عند إدخال قيمة جديدة، مع الاحتفاظ بالقيم المدخلة
+    if (nameInput) {
+      nameInput.addEventListener('input', () => clearFieldError(nameInput, errorElements.name));
+    }
+    if (phoneInput) {
+      phoneInput.addEventListener('input', () => clearFieldError(phoneInput, errorElements.phone));
+    }
+    if (emailInput) {
+      emailInput.addEventListener('input', () => clearFieldError(emailInput, errorElements.email));
+    }
+    if (messageInput) {
+      messageInput.addEventListener('input', () => clearFieldError(messageInput, errorElements.message));
+    }
+
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (isSending) return;
+
+      const name = nameInput ? nameInput.value.trim() : '';
+      const phone = phoneInput ? phoneInput.value.trim() : '';
+      const email = emailInput ? emailInput.value.trim() : '';
+      const message = messageInput ? messageInput.value.trim() : '';
+
+      let firstInvalidInput = null;
+
+      // اسم المرسلة إجباري، ولا يُقبل فارغًا أو مسافات فقط
+      if (!name) {
+        setFieldError(nameInput, errorElements.name, 'يرجى إدخال اسم المرسلة');
+        firstInvalidInput = nameInput;
+      } else {
+        clearFieldError(nameInput, errorElements.name);
+      }
+
+      // رقم الجوال اختياري، ويُتحقق من صيغتي 05xxxxxxxx و +9665xxxxxxxx إذا أُدخل
+      const phoneCompact = phone.replace(/[\s-]/g, '');
+      if (phone && !/^(?:\+966|966|0)5\d{8}$/.test(phoneCompact)) {
+        setFieldError(phoneInput, errorElements.phone, 'يرجى إدخال رقم جوال سعودي صحيح بصيغة 05xxxxxxxx أو +9665xxxxxxxx');
+        if (!firstInvalidInput) firstInvalidInput = phoneInput;
+      } else {
+        clearFieldError(phoneInput, errorElements.phone);
+      }
+
+      // البريد الإلكتروني إجباري، ولا يُقبل فارغًا ويُتحقق من صيغته
+      if (!email) {
+        setFieldError(emailInput, errorElements.email, 'يرجى إدخال البريد الإلكتروني');
+        if (!firstInvalidInput) firstInvalidInput = emailInput;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        setFieldError(emailInput, errorElements.email, 'يرجى إدخال بريد إلكتروني صحيح');
+        if (!firstInvalidInput) firstInvalidInput = emailInput;
+      } else {
+        clearFieldError(emailInput, errorElements.email);
+      }
+
+      // الرسالة إجبارية، ولا تُقبل فارغة أو مسافات فقط
+      if (!message) {
+        setFieldError(messageInput, errorElements.message, 'يرجى كتابة الرسالة');
+        if (!firstInvalidInput) firstInvalidInput = messageInput;
+      } else {
+        clearFieldError(messageInput, errorElements.message);
+      }
+
+      if (firstInvalidInput) {
+        firstInvalidInput.focus();
+        return;
+      }
+
+      // تجهيز نص رسالة واتساب بالتنسيق المطلوب
+      const whatsappMessage = [
+        'رسالة جديدة من نموذج التواصل',
+        '',
+        `اسم المرسلة: ${name}`,
+        '',
+        `رقم الجوال: ${phone || 'غير مذكور'}`,
+        '',
+        `البريد الإلكتروني: ${email || 'غير مذكور'}`,
+        '',
+        'نص الرسالة:',
+        message
+      ].join('\n');
+
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+
+      isSending = true;
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.setAttribute('aria-disabled', 'true');
+      }
+      if (whatsappAlert) {
+        whatsappAlert.hidden = true;
+      }
+
+      let popup = null;
+      try {
+        popup = window.open(whatsappUrl, '_blank');
+      } catch (error) {
+        popup = null;
+      }
+
+      if (!popup) {
+        // تعذّر فتح واتساب (مثلًا بسبب حظر النوافذ المنبثقة): إظهار تنبيه مع محاولة أخرى، دون إظهار نجاح
+        if (retryLink) {
+          retryLink.href = whatsappUrl;
+        }
+        if (whatsappAlert) {
+          whatsappAlert.hidden = false;
+        }
+        isSending = false;
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.removeAttribute('aria-disabled');
+        }
+        return;
+      }
+
+      try {
+        popup.opener = null;
+      } catch (error) {
+        // تجاهل أي خطأ أثناء تعيين opener
+      }
+
+      // إعادة تفعيل الزر بعد مهلة قصيرة لمنع النقرات المتكررة
+      window.setTimeout(() => {
+        isSending = false;
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.removeAttribute('aria-disabled');
+        }
+      }, 2000);
+    });
+  }
 });

@@ -33,6 +33,7 @@
         <li><a class="nav-link" href="#places">أماكن أريد زيارتها</a></li>
         <li><a class="nav-link" href="#achievements">إنجازاتي</a></li>
         <li><a class="nav-link" href="#websites">المواقع الإلكترونية المهمة</a></li>
+        <li><a class="nav-link" href="#contact">تواصلي معي</a></li>
       </ul>
     </nav>
   </header>
@@ -479,6 +480,78 @@
           </a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- القسم السادس: تواصلي معي -->
+  <section class="section section-contact" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-heading">
+        <span class="section-tag">يسعدني سماع رأيك</span>
+        <h2 class="section-title" id="contact-title">تواصلي معي</h2>
+        <p class="section-subtitle">أرسلي استفسارك أو طلبك أو ملاحظاتك، وسأكون سعيدة بالرد عليك عبر واتساب</p>
+      </div>
+
+      <form id="contact-form" class="contact-card reveal" novalidate>
+        <div class="contact-fields">
+          <div class="contact-field">
+            <label class="contact-label" for="contact-name">
+              اسم المرسلة <span class="required-star" aria-hidden="true">*</span>
+            </label>
+            <input class="contact-input" type="text" id="contact-name" name="name" autocomplete="name" placeholder="اكتبي اسمكِ هنا" required aria-describedby="contact-name-error">
+            <p class="field-error" id="contact-name-error" role="alert" hidden>يرجى إدخال اسم المرسلة</p>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-field">
+              <label class="contact-label" for="contact-phone">
+                رقم الجوال <span class="optional-label">اختياري</span>
+              </label>
+              <input class="contact-input input-ltr" type="tel" id="contact-phone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" aria-describedby="contact-phone-hint contact-phone-error">
+              <p class="field-hint" id="contact-phone-hint">بصيغة <span dir="ltr">05xxxxxxxx</span> أو <span dir="ltr">+9665xxxxxxxx</span></p>
+              <p class="field-error" id="contact-phone-error" role="alert" hidden>يرجى إدخال رقم جوال سعودي صحيح بصيغة 05xxxxxxxx أو +9665xxxxxxxx</p>
+            </div>
+
+            <div class="contact-field">
+              <label class="contact-label" for="contact-email">
+                البريد الإلكتروني <span class="required-star" aria-hidden="true">*</span>
+              </label>
+              <input class="contact-input input-ltr" type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="name@example.com" required aria-describedby="contact-email-error">
+              <p class="field-error" id="contact-email-error" role="alert" hidden>يرجى إدخال البريد الإلكتروني</p>
+            </div>
+          </div>
+
+          <div class="contact-field">
+            <label class="contact-label" for="contact-message">
+              الرسالة <span class="required-star" aria-hidden="true">*</span>
+            </label>
+            <textarea class="contact-input contact-textarea" id="contact-message" name="message" rows="5" placeholder="اكتبي رسالتك هنا..." required aria-describedby="contact-message-error"></textarea>
+            <p class="field-error" id="contact-message-error" role="alert" hidden>يرجى كتابة الرسالة</p>
+          </div>
+        </div>
+
+        <button class="btn btn-primary contact-submit" type="submit" id="contact-submit">
+          <span>إرسال الرسالة</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 2L11 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 2L15 22l-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="contact-alert" id="contact-whatsapp-alert" role="alert" hidden>
+          <span>تعذّر فتح واتساب تلقائيًا. يمكنكِ المحاولة مرة أخرى بالضغط على الزر التالي:</span>
+          <a class="contact-retry" id="contact-retry-link" href="#" target="_blank" rel="noopener noreferrer">فتح واتساب مرة أخرى</a>
+        </div>
+
+        <p class="contact-note">
+          <svg class="contact-note-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 11v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="8" r="1" fill="currentColor"/>
+          </svg>
+          <span>سيتم فتح واتساب مع تجهيز رسالتك تلقائيًا. يرجى الضغط على زر الإرسال داخل واتساب لإتمام إرسال الرسالة.</span>
+        </p>
+      </form>
     </div>
   </section>
 

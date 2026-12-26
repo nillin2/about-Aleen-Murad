@@ -911,6 +911,229 @@ button {
 }
 
 /* ===========================
+   تواصلي معي (نموذج التواصل)
+   =========================== */
+.section-contact {
+  background: linear-gradient(180deg, #fdf8fb 0%, #f8f3fa 100%);
+}
+
+.contact-card {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--white);
+  border: 1px solid #f0e3ea;
+  border-radius: 28px;
+  padding: 40px 44px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.contact-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #e7b9ce, #d6bde8);
+}
+
+.contact-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.contact-field {
+  min-width: 0;
+}
+
+.contact-label {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: 8px;
+}
+
+.required-star {
+  color: #b65b82;
+}
+
+.optional-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #9a7d92;
+  background: var(--lavender-light);
+  border: 1px solid #e6dbf2;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-inline-start: 6px;
+  vertical-align: middle;
+}
+
+.contact-input {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: #fffdfb;
+  border: 1.5px solid #ecdde8;
+  border-radius: 14px;
+  padding: 13px 16px;
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.contact-input::placeholder {
+  color: #b49ca9;
+}
+
+.contact-input:hover {
+  border-color: #dfc6d6;
+}
+
+.contact-input:focus {
+  outline: none;
+  background: var(--white);
+  border-color: #d8a8c4;
+  box-shadow: 0 0 0 4px rgba(216, 168, 196, 0.18);
+}
+
+.contact-input[aria-invalid="true"] {
+  border-color: #d98aa5;
+  background: #fffafb;
+}
+
+.contact-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px rgba(190, 90, 120, 0.15);
+}
+
+.input-ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+.contact-textarea {
+  resize: vertical;
+  min-height: 132px;
+  line-height: 1.9;
+}
+
+.field-hint {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.field-error {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #b03055;
+  margin-top: 6px;
+}
+
+.field-error[hidden],
+.contact-alert[hidden] {
+  display: none !important;
+}
+
+.contact-submit {
+  width: 100%;
+  justify-content: center;
+  padding: 15px 28px;
+  font-size: 1.05rem;
+}
+
+.contact-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+  box-shadow: 0 8px 22px rgba(200, 150, 180, 0.28);
+}
+
+.contact-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  background: #f9eff4;
+  border: 1px solid #f0dce8;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: #7a5c6e;
+}
+
+.contact-note-icon {
+  flex-shrink: 0;
+  margin-top: 5px;
+  color: #c083a4;
+}
+
+.contact-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 16px;
+  background: #fff5f7;
+  border: 1px solid #f3d3dd;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.9;
+  color: #9c3d5c;
+}
+
+.contact-retry {
+  font-weight: 800;
+  color: var(--heading);
+  background: var(--white);
+  border: 1px solid #e5c3d6;
+  border-radius: 999px;
+  padding: 4px 16px;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.contact-retry:hover {
+  background: #f9eff4;
+  border-color: #d8a8c4;
+}
+
+@media (max-width: 700px) {
+  .contact-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-card {
+    padding: 32px 22px;
+    border-radius: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .contact-card {
+    padding: 26px 18px;
+  }
+
+  .contact-input {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
+}
+
+/* ===========================
    التذييل
    =========================== */
 .footer {
